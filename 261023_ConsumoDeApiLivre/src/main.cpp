@@ -1,18 +1,19 @@
 #include <Arduino.h>
+#include <WiFi.h>
+#include <ArduinoJson.h>
 
-// put function declarations here:
-int myFunction(int, int);
+//==============================Wifi=================
+const char* nomeRedeWiFi = "SENAI EDUCACIONAL";
+const char* senhaRedeWiFi = "info@134";
+const char* enderecoApiClima = "https://pokeapi.co/api/v2/pokemon/";
+//===================================================
+void setup() 
+{
 
-void setup() {
-  // put your setup code here, to run once:
-  int result = myFunction(2, 3);
 }
 
-void loop() {
-  // put your main code here, to run repeatedly:
-}
+void loop() 
+{
 
-// put function definitions here:
-int myFunction(int x, int y) {
-  return x + y;
+
 }
