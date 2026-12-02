@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Receptor de Audio - Campainha MQTT</title>
+  <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+</head>
+<body style="font-family: sans-serif; text-align: center; margin-top: 50px; background-color: #1e1e2e; color: #cdd6f4;">
+  <h1>🔔 Receptor de Som da Campainha Wokwi</h1>
+  <p id="status" style="color: #f9e2af; font-size: 1.2em;">Conectando ao broker MQTT...</p>
+  <h2 id="som" style="color: #89b4fa; margin-top: 30px;">Aguardando o botão do Wokwi ser pressionado...</h2>
+
+  <script>
+    const client = mqtt.connect('wss://broker.emqx.io:8084/mqtt');
+
+    client.on('connect', () => {
+      document.getElementById('status').innerText = '✅ Conectado ao MQTT! Dê 1 clique nesta página e aperte o botão no Wokwi.';
+      client.subscribe('senai134/esp32/campainha/status');
+    });
+
+    client.on('message', (topic, message) => {
+      try {
+        const dados = JSON.parse(message.toString());
+        if (dados.urlSfx) {
+          document.getElementById('som').innerText = '🔊 Tocando agora: ' + dados.efeitoSonoro;
+          const audio = new Audio(dados.urlSfx);
+          audio.play().catch(err => {
+            console.log('Clique na tela para autorizar o áudio!');
+          });
+        }
+      } catch (e) {}
+    });
+  </script>
+</body>
+</html>
