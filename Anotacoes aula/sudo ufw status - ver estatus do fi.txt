@@ -1,0 +1,5 @@
+sudo ufw status - ver estatus do firewall
+sudo ufw allow OpenSSH - adicionar um
+sudo ufw show add - ver qual foi add
+sudo ufw enable -  habilitar firewall
+
