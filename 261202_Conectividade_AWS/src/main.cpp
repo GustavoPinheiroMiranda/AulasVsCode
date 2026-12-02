@@ -13,7 +13,7 @@ void aoConectarMQTT();
 void aoDesconectarMQTT();
 void aoReceberMensagemMQTT(const char* topico, const String& mensagem);
 void enviarTelemetria();
-
+void ligarLed(bool estado);
 time_t tempoAgora_posix();
 
 
@@ -139,6 +139,13 @@ void aoReceberMensagemMQTT(const char* topico, const String& mensagem)
  
   Serial.printf("Recebido em %s: %s\n\r", topico, mensagem.c_str());
 
+  JsonDocument doc;
+  deserializeJson(doc, mensagem);
+  
+  bool estadoLed = doc["estadoLed"];
+  
+  ligarLed(estadoLed);
+
 }
 
 
@@ -200,4 +207,10 @@ void verificarBotao()
 
     conectividade.iniciarPortalConfiguracao(NOME_PORTAL, SENHA_PORTAL, TEMPO_PORTAL_SEG); 
     
+}
+
+void ligarLed()
+{
+  rgbLedWrite(48, 255, 0, 0);
+
 }
